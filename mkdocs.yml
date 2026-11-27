@@ -11,6 +11,7 @@ theme:
   features:
     - navigation.tabs          # 顶部栏目 Tab 切换
     - navigation.sections      # 侧栏分组展开
+    - navigation.indexes       # 栏目本身可以是可点击页面
     - navigation.top           # 回到顶部
     - navigation.footer
     - search.suggest
@@ -18,20 +19,9 @@ theme:
     - content.code.copy        # 代码块一键复制
     - content.code.annotate
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-night
-        name: 切换到深色模式
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: black
-      accent: indigo
-      toggle:
-        icon: material/weather-sunny
-        name: 切换到浅色模式
+    - scheme: slate              # 固定极客终端风，无切换按钮
+      primary: custom
+      accent: custom
 
 plugins:
   - search
@@ -58,6 +48,9 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
 
+extra_css:
+  - stylesheets/custom.css
+
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js
@@ -66,14 +59,19 @@ nav:
   - 首页: index.md
   - 技术博客:
       - tech/index.md
-      - 初识 Netty：Reactor 线程模型: tech/netty-first.md
-      - G1 GC 简要介绍: tech/g1-gc.md
+      - Java 与 JVM:
+          - G1 GC 简要介绍: tech/g1-gc.md
+          - JVM 时间戳到底怎么来的: deep/java-timestamp.md
+      - 网络与中间件:
+          - 初识 Netty：Reactor 线程模型: tech/netty-first.md
   - 算法讲解:
       - algo/index.md
-      - HyperLogLog 基数估计: algo/hyperloglog.md
+      - 概率算法:
+          - HyperLogLog 基数估计: algo/hyperloglog.md
   - 原理剖析:
       - deep/index.md
-      - JVM 时间戳到底怎么来的: deep/java-timestamp.md
   - 游戏攻略:
       - games/index.md
+      - 数值与机制分析:
+          - 示例：期望伤害计算: games/dps-math.md
   - 关于: about.md

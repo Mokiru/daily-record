@@ -25,4 +25,4 @@ hide:
 - **2025-10-06** · [G1 GC 简要介绍](tech/g1-gc.md)
 - **2025-04-09** · [HyperLogLog 基数估计](algo/hyperloglog.md)
 
-<!-- 提示：顶部 Tab 即为栏目切换，右上角可切换深浅色模式，站内搜索按 Ctrl+K -->
+<!-- 提示：顶部 Tab 即为栏目切换，站内搜索按 Ctrl+K -->
