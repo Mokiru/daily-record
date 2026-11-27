@@ -1,0 +1,79 @@
+site_name: Mokiru · 日常记录
+site_description: 技术博客 · 算法讲解 · 原理剖析 · 游戏攻略
+site_author: Mokiru
+site_url: https://mokiru.github.io/daily-record/
+repo_url: https://github.com/Mokiru/daily-record
+repo_name: Mokiru/daily-record
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs          # 顶部栏目 Tab 切换
+    - navigation.sections      # 侧栏分组展开
+    - navigation.top           # 回到顶部
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy        # 代码块一键复制
+    - content.code.annotate
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: material/github
+      link: https://github.com/Mokiru
+
+markdown_extensions:
+  - admonition                 # 提示块 !!! note
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - 首页: index.md
+  - 技术博客:
+      - tech/index.md
+      - 初识 Netty：Reactor 线程模型: tech/netty-first.md
+      - G1 GC 简要介绍: tech/g1-gc.md
+  - 算法讲解:
+      - algo/index.md
+      - HyperLogLog 基数估计: algo/hyperloglog.md
+  - 原理剖析:
+      - deep/index.md
+      - JVM 时间戳到底怎么来的: deep/java-timestamp.md
+  - 游戏攻略:
+      - games/index.md
+  - 关于: about.md
