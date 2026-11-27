@@ -1,5 +1,5 @@
 site_name: Mokiru · 日常记录
-site_description: 技术博客 · 算法讲解 · 原理剖析 · 游戏攻略
+site_description: 算法讲解 · 概率论 · 概率算法 · 机器学习
 site_author: Mokiru
 site_url: https://mokiru.github.io/daily-record/
 repo_url: https://github.com/Mokiru/daily-record
@@ -57,21 +57,15 @@ extra_javascript:
 
 nav:
   - 首页: index.md
-  - 技术博客:
-      - tech/index.md
-      - Java 与 JVM:
-          - G1 GC 简要介绍: tech/g1-gc.md
-          - JVM 时间戳到底怎么来的: deep/java-timestamp.md
-      - 网络与中间件:
-          - 初识 Netty：Reactor 线程模型: tech/netty-first.md
   - 算法讲解:
       - algo/index.md
+      - 数学与概率基础:
+          - 概率论基础: algo/probability.md
       - 概率算法:
-          - HyperLogLog 基数估计: algo/hyperloglog.md
-  - 原理剖析:
-      - deep/index.md
-  - 游戏攻略:
-      - games/index.md
-      - 数值与机制分析:
-          - 示例：期望伤害计算: games/dps-math.md
+          - HyperLogLog: algo/hyperloglog.md
+      - 机器学习:
+          - 贝叶斯分类算法: algo/bayes.md
+          - LDA 主题模型: algo/lda.md
+          - 协同过滤: algo/itemcf.md
+          - YOLOv8: algo/yolov8.md
   - 关于: about.md
