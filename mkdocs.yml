@@ -8,10 +8,9 @@ repo_name: Mokiru/daily-record
 theme:
   name: material
   language: zh
+  custom_dir: docs/overrides   # Chirpy 式侧栏头像卡（partials/nav.html 覆盖）
   features:
-    - navigation.tabs          # 顶部栏目 Tab 切换
     - navigation.sections      # 侧栏分组展开
-    - navigation.indexes       # 栏目本身可以是可点击页面
     - navigation.top           # 回到顶部
     - navigation.footer
     - search.suggest
@@ -57,15 +56,11 @@ extra_javascript:
 
 nav:
   - 首页: index.md
-  - 算法讲解:
-      - algo/index.md
-      - 数学与概率基础:
-          - 概率论基础: algo/probability.md
-      - 概率算法:
-          - HyperLogLog: algo/hyperloglog.md
-      - 机器学习:
-          - 贝叶斯分类算法: algo/bayes.md
-          - LDA 主题模型: algo/lda.md
-          - 协同过滤: algo/itemcf.md
-          - YOLOv8: algo/yolov8.md
+  - 分类: categories.md
+  - 标签: tags.md
+  - 归档: archive.md
   - 关于: about.md
+
+# 文章不进导航树，由分类/标签/归档页链接进入（列表页由 tools/gen_pages.py 生成）
+not_in_nav: |
+  /algo/*.md

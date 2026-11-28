@@ -1,0 +1,37 @@
+{#- 覆盖 Material 原生 nav.html：侧栏顶部注入 Chirpy 式头像资料卡 -#}
+{% import "partials/nav-item.html" as item with context %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+<nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <div class="profile">
+    <img class="profile__avatar" src="{{ 'assets/img/avatar.png' | url }}" alt="avatar">
+    <div class="profile__name">Mokiru</div>
+    <div class="profile__bio">算法 · 源码 · 随机漫步</div>
+    <div class="profile__links">
+      <a href="https://github.com/Mokiru" title="GitHub" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ 'about/' | url }}" title="关于">About</a>
+    </div>
+  </div>
+  <label class="md-nav__title" for="__drawer">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    {{ config.site_name }}
+  </label>
+  {% if config.repo_url %}
+    <div class="md-nav__source">
+      {% include "partials/source.html" %}
+    </div>
+  {% endif %}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

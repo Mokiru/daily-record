@@ -33,19 +33,6 @@
   content: "❯ ";
   color: #3fb950;
 }
-/* 栏目 Tab：等宽大写，激活项荧光绿 */
-[data-md-color-scheme="slate"] .md-tabs {
-  background: transparent;
-  border-bottom: 1px solid #21262d;
-}
-[data-md-color-scheme="slate"] .md-tabs__link {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: .68rem;
-  color: #7d8590;
-}
-[data-md-color-scheme="slate"] .md-tabs__link--active { color: #3fb950; }
-
 /* 内容区：暗绿网格背景，像终端桌面 */
 [data-md-color-scheme="slate"] .md-container {
   background-image:
@@ -85,3 +72,40 @@
 }
 /* 选中高亮色 */
 [data-md-color-scheme="slate"] ::selection { background: rgba(63, 185, 80, .35); }
+
+/* ---------- Chirpy 式侧栏头像资料卡（overrides/partials/nav.html 注入） ---------- */
+.profile {
+  text-align: center;
+  padding: 1.4rem 0 1.1rem;
+  border-bottom: 1px solid #21262d;
+  margin-bottom: .6rem;
+}
+.profile__avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #3fb950;
+  box-shadow: 0 0 18px rgba(63, 185, 80, .25);
+  image-rendering: pixelated;   /* 像素头像保持锐利 */
+}
+.profile__name {
+  margin-top: .6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c9d1d9;
+}
+.profile__name::before { content: "❯ "; color: #3fb950; }
+.profile__bio {
+  font-size: .72rem;
+  color: #7d8590;
+  margin-top: .25rem;
+}
+.profile__links { margin-top: .6rem; font-size: .75rem; }
+.profile__links a {
+  color: #56d4dd;
+  margin: 0 .5rem;
+  text-decoration: none;
+}
+.profile__links a:hover { color: #3fb950; }
+/* 侧栏原有站点名标题在头像卡下略缩 */
+.md-nav--primary > .md-nav__title { box-shadow: none; }

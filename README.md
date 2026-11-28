@@ -6,22 +6,38 @@ MkDocs Material 静态站点 → GitHub Pages：https://mokiru.github.io/daily-r
 
 ```
 docs/
-├── index.md                 # 首页
+├── index.md                 # 首页（文章列表，由生成器维护列表区）
+├── categories.md            # 分类页（自动生成，勿手改）
+├── tags.md                  # 标签页（自动生成，勿手改）
+├── archive.md               # 归档页（自动生成，勿手改）
 ├── about.md                 # 关于页
-├── algo/                    # 算法文章都写这里（目前唯一栏目）
-│   ├── index.md             #   栏目目录页
-│   ├── probability.md       #   概率论基础
-│   ├── hyperloglog.md       #   HyperLogLog
-│   ├── bayes.md  lda.md  itemcf.md  yolov8.md
-├── assets/img/              # 文章配图，按子目录分类（如 ItemCF/）
+├── algo/                    # 文章都写这里
+│   ├── probability.md       #   每篇头部有 front-matter: date / category / tags
+│   └── ...
+├── overrides/partials/nav.html  # 侧栏头像资料卡（Chirpy 式布局）
+├── assets/img/              # 文章配图 + avatar.png
 ├── javascripts/mathjax.js   # MathJax 配置（改宏在这里）
 └── stylesheets/custom.css   # 极客终端风皮肤（改配色/字体在这里）
+tools/
+└── gen_pages.py             # 列表页生成器（扫描文章 front-matter）
 ```
 
-新建一篇文章两步：
+新建一篇文章三步：
 
-1. 在 `docs/algo/` 下建 `xxx.md`，第一行写 `# 标题`
-2. 在 `mkdocs.yml` 的 `nav:` 里登记（决定侧栏位置和分组），不登记也能访问但不会出现在导航里
+1. 在 `docs/algo/` 下建 `xxx.md`，头部写 front-matter：
+
+   ```yaml
+   ---
+   date: 2026-11-28
+   category: 机器学习
+   tags: [推荐系统, 协同过滤]
+   ---
+
+   # 文章标题
+   ```
+
+2. 运行 `python tools/gen_pages.py`（首页/分类/标签/归档自动更新，CI 也会自动跑）
+3. commit + push
 
 写作速查：
 
@@ -57,6 +73,7 @@ git -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 pus
 
 | 想改什么 | 改哪里 |
 |---|---|
-| 栏目/导航结构、站点名 | `mkdocs.yml` 的 `nav:` / `site_name:` |
-| 颜色、字体、网格背景、标题前缀 | `docs/stylesheets/custom.css` |
+| 侧栏菜单（首页/分类/标签/归档/关于） | `mkdocs.yml` 的 `nav:` |
+| 文章分组方式 | 文章 front-matter 的 `category` / `tags` |
+| 颜色、字体、网格背景、头像卡样式 | `docs/stylesheets/custom.css` |
 | 功能开关（代码行号、搜索建议等） | `mkdocs.yml` 的 `theme.features` |

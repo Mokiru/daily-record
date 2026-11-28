@@ -1,3 +1,9 @@
+---
+date: 2025-06-22
+category: 机器学习
+tags: [深度学习, 目标检测, CV]
+---
+
 # YOLOv8
 
 *原载 2025-06-22 · ML ·  deep learning

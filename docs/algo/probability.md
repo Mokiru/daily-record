@@ -1,3 +1,9 @@
+---
+date: 2025-04-06
+category: 数学基础
+tags: [概率论, 数理统计]
+---
+
 # Probability Theory
 
 *原载 2025-04-06 · Math ·  线性代数
