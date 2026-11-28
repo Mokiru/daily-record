@@ -86,7 +86,6 @@
   object-fit: cover;
   border: 2px solid #3fb950;
   box-shadow: 0 0 18px rgba(63, 185, 80, .25);
-  image-rendering: pixelated;   /* 像素头像保持锐利 */
 }
 .profile__name {
   margin-top: .6rem;

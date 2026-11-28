@@ -15,7 +15,7 @@ docs/
 │   ├── probability.md       #   每篇头部有 front-matter: date / category / tags
 │   └── ...
 ├── overrides/partials/nav.html  # 侧栏头像资料卡（Chirpy 式布局）
-├── assets/img/              # 文章配图 + avatar.png
+├── assets/img/              # 文章配图（头像直接用 GitHub 头像 URL，见 overrides/nav.html）
 ├── javascripts/mathjax.js   # MathJax 配置（改宏在这里）
 └── stylesheets/custom.css   # 极客终端风皮肤（改配色/字体在这里）
 tools/
