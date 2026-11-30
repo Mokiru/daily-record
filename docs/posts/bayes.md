@@ -1,6 +1,6 @@
 ---
 date: 2026-04-06
-category: 机器学习
+categories: [机器学习]
 tags: [贝叶斯, 分类]
 ---
 

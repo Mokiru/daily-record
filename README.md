@@ -6,38 +6,36 @@ MkDocs Material 静态站点 → GitHub Pages：https://mokiru.github.io/daily-r
 
 ```
 docs/
-├── index.md                 # 首页（文章列表，由生成器维护列表区）
-├── categories.md            # 分类页（自动生成，勿手改）
-├── tags.md                  # 标签页（自动生成，勿手改）
-├── archive.md               # 归档页（自动生成，勿手改）
+├── index.md                 # 首页入口（blog 插件在此渲染时间倒序文章列表，勿放文章）
+├── tags.md                  # 标签页入口（tags 插件自动生成标签列表，勿手改内容）
 ├── about.md                 # 关于页
-├── algo/                    # 文章都写这里
-│   ├── probability.md       #   每篇头部有 front-matter: date / category / tags
+├── posts/                   # 文章都写这里
+│   ├── probability.md       #   每篇头部有 front-matter: date / categories / tags
 │   └── ...
 ├── overrides/partials/nav.html  # 侧栏头像资料卡（Chirpy 式布局）
 ├── assets/img/              # 文章配图（头像直接用 GitHub 头像 URL，见 overrides/nav.html）
 ├── javascripts/mathjax.js   # MathJax 配置（改宏在这里）
 └── stylesheets/custom.css   # 极客终端风皮肤（改配色/字体在这里）
-tools/
-└── gen_pages.py             # 列表页生成器（扫描文章 front-matter）
 ```
 
-新建一篇文章三步：
+首页/分类/标签/归档页与侧栏导航全部由 mkdocs 插件（blog + tags）在构建时
+根据文章 front-matter 自动生成，新建文章无需运行任何脚本、无需改任何列表页。
 
-1. 在 `docs/algo/` 下建 `xxx.md`，头部写 front-matter：
+新建一篇文章两步：
+
+1. 在 `docs/posts/` 下建 `xxx.md`，头部写 front-matter：
 
    ```yaml
    ---
    date: 2026-11-28
-   category: 机器学习
+   categories: [机器学习]
    tags: [推荐系统, 协同过滤]
    ---
 
    # 文章标题
    ```
 
-2. 运行 `python tools/gen_pages.py`（首页/分类/标签/归档自动更新，CI 也会自动跑）
-3. commit + push
+2. commit + push（CI 构建时自动生成所有列表页和侧栏）
 
 写作速查：
 
@@ -73,7 +71,7 @@ git -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 pus
 
 | 想改什么 | 改哪里 |
 |---|---|
-| 侧栏菜单（首页/分类/标签/归档/关于） | `mkdocs.yml` 的 `nav:` |
-| 文章分组方式 | 文章 front-matter 的 `category` / `tags` |
+| 侧栏菜单（首页/分类/标签/归档） | 自动生成，无需维护（见 `mkdocs.yml` 的 blog/tags 插件配置） |
+| 文章分组方式 | 文章 front-matter 的 `categories` / `tags` |
 | 颜色、字体、网格背景、头像卡样式 | `docs/stylesheets/custom.css` |
 | 功能开关（代码行号、搜索建议等） | `mkdocs.yml` 的 `theme.features` |

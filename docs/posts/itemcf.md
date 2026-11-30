@@ -1,6 +1,6 @@
 ---
 date: 2025-06-08
-category: 机器学习
+categories: [机器学习]
 tags: [推荐系统, 协同过滤]
 ---
 

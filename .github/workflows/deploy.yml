@@ -18,7 +18,6 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install mkdocs-material
-      - run: python tools/gen_pages.py
       - run: mkdocs build
       - uses: actions/upload-pages-artifact@v3
         with:

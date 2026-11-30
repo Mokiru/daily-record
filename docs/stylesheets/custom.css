@@ -108,3 +108,18 @@
 .profile__links a:hover { color: #3fb950; }
 /* 侧栏原有站点名标题在头像卡下略缩 */
 .md-nav--primary > .md-nav__title { box-shadow: none; }
+
+/* ---------- 首页「近 30 天更新」导航列表（overrides/blog.html） ---------- */
+.recent-list { list-style: none; padding-left: .2rem; }
+.recent-list li { margin: .55rem 0; }
+.recent-list time { color: #3fb950; margin-right: .6rem; }
+.recent-list time::before { content: "❯ "; }
+.recent-cat {
+  margin-left: .5rem;
+  font-size: .75em;
+  color: #7d8590;
+  text-decoration: none;
+}
+.recent-cat:hover { color: #3fb950; }
+.recent-cat::before { content: "#"; }
+.recent-hint { color: #7d8590; font-size: .85em; }

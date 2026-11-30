@@ -1,6 +1,6 @@
 ---
 date: 2025-04-09
-category: 概率算法
+categories: [概率算法]
 tags: [基数估计, 哈希, 流式算法]
 ---
 

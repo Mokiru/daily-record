@@ -1,5 +1,5 @@
-site_name: Mokiru · 日常记录
-site_description: 算法讲解 · 概率论 · 概率算法 · 机器学习
+site_name: Mokiru
+site_description: 记录日常
 site_author: Mokiru
 site_url: https://mokiru.github.io/daily-record/
 repo_url: https://github.com/Mokiru/daily-record
@@ -24,6 +24,14 @@ theme:
 
 plugins:
   - search
+  - blog:                      # 首页/分类/归档全自动：读文章 front-matter 的 date/categories
+      blog_dir: .              # 博客入口即站点首页（时间倒序文章列表）
+      post_dir: posts          # 文章目录
+      authors: false
+      post_date_format: yyyy-MM-dd
+      post_url_format: posts/{file}   # 文章 URL:/posts/xxx
+      archive_date_format: yyyy
+  - tags                       # 标签页自动生成：读文章 front-matter 的 tags
 
 extra:
   social:
@@ -54,13 +62,5 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.bootcdn.net/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js
 
-nav:
-  - 首页: index.md
-  - 分类: categories.md
-  - 标签: tags.md
-  - 归档: archive.md
-  - 关于: about.md
-
-# 文章不进导航树，由分类/标签/归档页链接进入（列表页由 tools/gen_pages.py 生成）
-not_in_nav: |
-  /algo/*.md
+# 侧栏导航全部自动生成：blog 插件挂载 首页/分类/归档，tags 插件挂载 标签，
+# 文章不进导航树、由分类/标签/归档页进入，无需手写 nav

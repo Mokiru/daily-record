@@ -1,0 +1,62 @@
+{#-
+  覆盖 Material blog 模板:所有视图(首页/分类/归档)都只渲染文章导航列表,
+  不直接放文章正文;点击条目进入文章页。
+  - 首页(index.md):仅列「近 30 天更新」的文章(时间降序);
+    近 30 天无更新时兜底显示最近 10 篇
+  - 分类/归档视图:列出该视图下全部文章(时间降序)
+-#}
+{% extends "main.html" %}
+{%- macro post_list(listing) -%}
+  {% if listing | length %}
+    <ul class="recent-list">
+      {% for post in listing %}
+        {% set d = post.config.date.updated or post.config.date.created %}
+        <li>
+          <time>{{ d.strftime("%Y-%m-%d") }}</time>
+          <a href="{{ post.url | url }}">{{ post.toc.items[0].title if post.toc.items else post.file.name }}</a>
+          {%- for c in post.categories %}
+          <a class="recent-cat" href="{{ c.url | url }}">{{ c.title }}</a>
+          {%- endfor %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>还没有文章。</p>
+  {% endif %}
+{%- endmacro -%}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="md-content__inner">
+      <header class="md-typeset">
+        {{ page.content }}
+      </header>
+      {% if page.file.src_uri == "index.md" %}
+        {#- 近 30 天窗口:用 datetime 实例方法取当前时间,无需额外插件 -#}
+        {% set cutoff = 30 * 86400 %}
+        {% set recent = [] %}
+        {% for post in posts %}
+          {% set d = post.config.date.updated or post.config.date.created %}
+          {% if d.timestamp() >= d.now(d.tzinfo).timestamp() - cutoff %}
+            {% set _ = recent.append(post) %}
+          {% endif %}
+        {% endfor %}
+        {% set listing = recent if recent | length else posts[:10] %}
+        <div class="md-typeset">
+          {% if not recent | length and listing | length %}
+            <p class="recent-hint">近 30 天暂无更新,以下为最近更新的文章。</p>
+          {% endif %}
+          {{ post_list(listing) }}
+        </div>
+      {% else %}
+        <div class="md-typeset">
+          {{ post_list(posts) }}
+        </div>
+        {% if pagination %}
+          {% block pagination %}
+            {% include "partials/pagination.html" %}
+          {% endblock %}
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

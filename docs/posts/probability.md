@@ -1,6 +1,6 @@
 ---
 date: 2025-04-06
-category: 数学基础
+categories: [数学基础]
 tags: [概率论, 数理统计]
 ---
 

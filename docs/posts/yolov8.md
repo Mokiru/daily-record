@@ -1,6 +1,6 @@
 ---
 date: 2025-06-22
-category: 机器学习
+categories: [机器学习]
 tags: [深度学习, 目标检测, CV]
 ---
 

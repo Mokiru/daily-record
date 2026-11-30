@@ -1,6 +1,6 @@
 ---
 date: 2025-04-06
-category: 机器学习
+categories: [机器学习]
 tags: [主题模型, 贝叶斯, NLP]
 ---
 
